@@ -5,35 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A Hypixel SkyBlock mining dashboard for profiles, powder, HOTM, commissions, and mining skill progress."
+      content="MinePulse estimates Hypixel SkyBlock mining stats, setup quality, Bazaar profit, and session progress."
     />
     <title>MinePulse | Hypixel Mining Stats</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="src/styles.css" />
-    <script type="module" src="src/app.js"></script>
+    <script defer src="src/app.js"></script>
   </head>
   <body>
+    <div class="dev-indicator" id="dev-indicator" hidden>
+      <span></span>
+      <strong>Dev Mode On</strong>
+    </div>
     <div class="app-frame">
       <aside class="sidebar" aria-label="Primary navigation">
         <a class="brand" href="#" aria-label="MinePulse home">
-          <span class="brand-mark">M</span>
+          <span class="brand-mark"><span></span></span>
           <span>MinePulse</span>
         </a>
 
         <nav class="nav-group" aria-label="Main">
           <p>Main</p>
-          <a class="nav-link active" href="#"><span>&#8962;</span>Overview</a>
-          <a class="nav-link" href="#"><span>&#10022;</span>Profiles</a>
-          <a class="nav-link" href="#"><span>&#11041;</span>Powder</a>
-          <a class="nav-link" href="#"><span>&#9672;</span>Collections</a>
-          <a class="nav-link" href="#"><span>&#9776;</span>Leaderboards</a>
+          <a class="nav-link active" href="index.html"><span>&#8962;</span>Home</a>
+          <a class="nav-link" href="pages/stats.html"><span>&#11041;</span>API Stats</a>
+          <a class="nav-link" href="pages/setup.html"><span>&#9672;</span>Setup</a>
+          <a class="nav-link" href="pages/estimates.html"><span>&#10022;</span>Estimates</a>
+          <a class="nav-link" href="pages/tools.html"><span>&#9776;</span>Tools</a>
         </nav>
 
         <nav class="nav-group" aria-label="Resources">
-          <p>Resources</p>
-          <a class="nav-link" href="#"><span>?</span>Guides</a>
-          <a class="nav-link" href="#"><span>&#8599;</span>Bazaar</a>
-          <a class="nav-link" href="#"><span>i</span>API Info</a>
+          <p>Release</p>
+          <a class="nav-link" href="pages/bazaar.html"><span>&#8599;</span>Bazaar</a>
+          <a class="nav-link" href="pages/collections.html"><span>#</span>Collections</a>
+          <a class="nav-link" href="pages/accuracy.html"><span>i</span>Accuracy</a>
         </nav>
 
         <div class="sidebar-footer" aria-live="polite">
@@ -46,110 +50,279 @@
         <header class="topbar">
           <button class="icon-button" id="menu-button" type="button" aria-label="Toggle sidebar" title="Toggle sidebar">&#9776;</button>
           <div class="topbar-title">
-            <span>Mining Stats</span>
+            <span>MinePulse v1</span>
             <strong>Hypixel SkyBlock</strong>
           </div>
-          <button class="icon-button" id="sample-button" type="button" aria-label="Use sample profile" title="Use sample profile">&#9680;</button>
+          <div class="topbar-actions">
+            <button class="topbar-button" id="dev-toggle" type="button" aria-pressed="false">Dev</button>
+            <button class="topbar-button" id="sample-button" type="button">Sample</button>
+          </div>
         </header>
 
-        <section class="hero-search" aria-labelledby="app-title">
-          <p class="eyebrow">Hypixel SkyBlock Mining</p>
+        <section class="hero-search" id="overview" aria-labelledby="app-title">
+          <p class="eyebrow">API values + estimated setup stats</p>
           <h1 id="app-title">MinePulse</h1>
           <p class="lede">
-            Search any SkyBlock player and review mining skill, Heart of the Mountain, powder, commissions, and mining collections.
+            Enter an IGN to pull the selected SkyBlock profile, inspect exposed mining data, detect major gear, estimate mining stats, and compare Bazaar profit.
           </p>
 
           <form id="lookup-form" class="lookup-form">
             <label class="username-field">
               <span>Minecraft username</span>
-              <input id="username" name="username" autocomplete="off" placeholder="Search for player..." />
+              <input id="username" name="username" autocomplete="username" placeholder="Search for player..." aria-label="Enter a Minecraft username to search for their SkyBlock profile" />
             </label>
-            <label>
-              <span>Hypixel API key</span>
-              <input id="api-key" name="api-key" type="password" autocomplete="off" placeholder="API key" />
-            </label>
-            <button class="primary-button" type="submit">Load</button>
+            <button class="primary-button" type="submit" aria-label="Analyze and load player profile">Analyze</button>
           </form>
-          <p class="helper-text">
-            Your API key stays in this browser session. Add a serverless proxy before a serious public launch.
-          </p>
+          <div class="quick-actions">
+            <button class="ghost-button" id="monkepants-test" type="button">Test MonkePants / Orange</button>
+          </div>
+          <div class="status-banner" id="status-banner" hidden>
+            <strong id="status-title">Status</strong>
+            <p id="status-message">Ready for lookup</p>
+          </div>
+          <p class="helper-text">The public site calls a private server API route, so visitors never receive the Hypixel key.</p>
         </section>
 
-        <section class="feature-strip" aria-label="Featured tools">
-          <article class="feature-card">
-            <span>&#9670;</span>
-            <div>
-              <strong>Powder Snapshot</strong>
-              <p>Compare available and spent Mithril or Gemstone powder.</p>
+        <section class="landing-grid" aria-label="MinePulse preview">
+          <article class="landing-card wide-card">
+            <p class="section-label">Overview</p>
+            <h2>Search first, then the dashboard opens.</h2>
+            <p>MinePulse keeps the landing page light, then expands into a full overview with profile stats, setup analysis, Bazaar prices, and estimates after a player loads.</p>
+            <div class="pulse-strip" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
             </div>
           </article>
-          <article class="feature-card">
-            <span>&#8961;</span>
-            <div>
-              <strong>Commission Progress</strong>
-              <p>See Dwarven Mines and Crystal Hollows activity together.</p>
-            </div>
+          <article class="landing-card">
+            <span class="card-icon">&#11041;</span>
+            <strong>API Stats</strong>
+            <p>Mining XP, HOTM, powders, commissions, nucleus runs, and collections.</p>
+          </article>
+          <article class="landing-card">
+            <span class="card-icon">&#9672;</span>
+            <strong>Setup Scan</strong>
+            <p>Tools, armor, equipment, pets, gemstones, reforges, enchants, and obvious missing upgrades.</p>
+          </article>
+          <article class="landing-card">
+            <span class="card-icon">&#10022;</span>
+            <strong>Estimates</strong>
+            <p>Fortune, speed, pristine, setup score, and Bazaar-based coins per hour.</p>
+          </article>
+          <article class="landing-card">
+            <span class="card-icon">&#8599;</span>
+            <strong>Market Tools</strong>
+            <p>Bazaar prices, manual calculator inputs, and session tracking for mining runs.</p>
           </article>
         </section>
 
-        <section class="profile-toolbar" aria-label="Profile controls">
+        <section class="panel debug-panel" id="debug-panel" aria-live="polite" hidden>
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Developer Mode</p>
+              <h2>Lookup Trace</h2>
+            </div>
+            <button class="ghost-button small-button" id="debug-clear" type="button">Clear</button>
+          </div>
+          <div class="debug-summary" id="debug-summary">
+            <span>Idle</span>
+          </div>
+          <div class="dev-key-box">
+            <label>
+              <span>Temporary Hypixel API key</span>
+              <input id="dev-api-key" type="password" autocomplete="off" placeholder="Dev-only key override" />
+            </label>
+            <div class="dev-key-status" id="dev-key-status">No dev key active</div>
+            <div class="button-row compact-buttons">
+              <button class="ghost-button small-button" id="save-dev-key" type="button">Use Key</button>
+              <button class="ghost-button small-button" id="clear-dev-key" type="button">Clear Key</button>
+              <button class="ghost-button small-button" id="toggle-dev-key" type="button">Show</button>
+            </div>
+            <p>This key is stored only in this browser session and is never committed to the project.</p>
+          </div>
+          <div class="dev-tools-grid">
+            <button class="ghost-button small-button" id="dev-run-current" type="button">Run Current</button>
+            <button class="ghost-button small-button" id="dev-run-monke" type="button">Run MonkePants</button>
+            <button class="ghost-button small-button" id="dev-run-missing" type="button">Test Missing User</button>
+            <button class="ghost-button small-button" id="dev-load-sample" type="button">Load Sample</button>
+            <button class="ghost-button small-button" id="dev-ping-backend" type="button">Ping Backend</button>
+            <button class="ghost-button small-button" id="dev-copy-raw" type="button">Copy Raw</button>
+            <button class="ghost-button small-button" id="dev-copy-log" type="button">Copy Log</button>
+            <button class="ghost-button small-button" id="dev-reset-ui" type="button">Reset UI</button>
+          </div>
+          <ol class="debug-log" id="debug-log"></ol>
+          <details class="raw-debug">
+            <summary>Raw response preview</summary>
+            <pre id="raw-response">No response yet.</pre>
+          </details>
+        </section>
+
+        <section class="profile-toolbar" aria-label="Loaded player">
           <div>
-            <p class="section-label">Active Profile</p>
+            <p class="section-label">Selected Profile</p>
             <h2 id="profile-name">No profile loaded</h2>
           </div>
-          <label class="select-label">
-            <span>Profile</span>
-            <select id="profile-select" disabled>
-              <option>Load a player first</option>
-            </select>
-          </label>
+          <div class="profile-meta">
+            <span id="player-name">Waiting for search</span>
+            <span id="profile-count">0 profiles</span>
+            <label class="profile-switcher-label" id="profile-switcher-label" hidden>
+              <span>Switch profile</span>
+              <select id="profile-switcher"></select>
+            </label>
+          </div>
         </section>
 
-        <section class="stats-grid" aria-label="Mining stats">
-          <article class="metric-card">
-            <span class="metric-label">Mining Level</span>
-            <strong id="mining-level">--</strong>
-            <p id="mining-xp">-- XP</p>
-          </article>
-          <article class="metric-card">
-            <span class="metric-label">HOTM Level</span>
-            <strong id="hotm-level">--</strong>
-            <p id="hotm-xp">-- XP</p>
-          </article>
-          <article class="metric-card">
-            <span class="metric-label">Mithril Powder</span>
-            <strong id="mithril-powder">--</strong>
-            <p id="mithril-spent">-- spent</p>
-          </article>
-          <article class="metric-card">
-            <span class="metric-label">Gemstone Powder</span>
-            <strong id="gemstone-powder">--</strong>
-            <p id="gemstone-spent">-- spent</p>
-          </article>
-        </section>
-
-        <section class="content-grid">
-          <article class="panel">
-            <div class="panel-header">
-              <div>
-                <p class="section-label">Commissions</p>
-                <h2>Progress</h2>
-              </div>
-              <strong id="commissions-total">--</strong>
+        <section class="section-block" id="api-values">
+          <div class="section-heading">
+            <div>
+              <p class="section-label">Directly From API</p>
+              <h2>Mining Stats</h2>
             </div>
-            <div class="bar-list" id="commission-bars"></div>
-          </article>
+            <span class="source-pill">API values</span>
+          </div>
+          <div class="stats-grid wide">
+            <article class="metric-card"><span class="metric-label">Mining Level</span><strong id="mining-level">--</strong><p id="mining-xp">-- XP</p></article>
+            <article class="metric-card"><span class="metric-label">HOTM Level</span><strong id="hotm-level">--</strong><p id="hotm-xp">-- XP</p></article>
+            <article class="metric-card"><span class="metric-label">Mithril Powder</span><strong id="mithril-powder">--</strong><p id="mithril-spent">-- spent</p></article>
+            <article class="metric-card"><span class="metric-label">Gemstone Powder</span><strong id="gemstone-powder">--</strong><p id="gemstone-spent">-- spent</p></article>
+            <article class="metric-card"><span class="metric-label">Glacite Powder</span><strong id="glacite-powder">--</strong><p id="glacite-spent">If available</p></article>
+            <article class="metric-card"><span class="metric-label">Commissions</span><strong id="commissions-total">--</strong><p id="commission-breakdown">--</p></article>
+            <article class="metric-card"><span class="metric-label">Nucleus Runs</span><strong id="nucleus-runs">--</strong><p>Crystal Nucleus</p></article>
+          </div>
+        </section>
 
-          <article class="panel">
+        <section class="dashboard-grid">
+          <article class="panel" id="setup">
             <div class="panel-header">
               <div>
-                <p class="section-label">Collections</p>
-                <h2>Mining Resources</h2>
+                <p class="section-label">Detected From Inventory</p>
+                <h2>Setup Analysis</h2>
+              </div>
+              <span class="source-pill estimated">Detection</span>
+            </div>
+            <div class="setup-summary">
+              <div><span>Tool</span><strong id="setup-tool">--</strong></div>
+              <div><span>Pet</span><strong id="setup-pet">--</strong></div>
+              <div><span>Pet Item</span><strong id="setup-pet-item">--</strong></div>
+              <div><span>Decoded Items</span><strong id="decoded-items">--</strong></div>
+            </div>
+            <div class="subsection">
+              <h3>Armor</h3>
+              <div class="chip-list" id="armor-list"></div>
+            </div>
+            <div class="subsection">
+              <h3>Equipment</h3>
+              <div class="chip-list" id="equipment-list"></div>
+            </div>
+            <div class="subsection">
+              <h3>Gemstones, Reforges, Drill Parts</h3>
+              <div class="compact-list" id="gear-details"></div>
+            </div>
+            <div class="subsection">
+              <h3>Missing Obvious Upgrades</h3>
+              <ul class="warning-list" id="upgrade-warnings"></ul>
+            </div>
+          </article>
+
+          <article class="panel" id="estimates">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Calculated By Site</p>
+                <h2>Estimated Stats</h2>
+              </div>
+              <span class="source-pill estimated">Estimated</span>
+            </div>
+            <div class="estimate-grid">
+              <div><span>Mining Fortune</span><strong id="est-mining-fortune">--</strong></div>
+              <div><span>Gemstone Fortune</span><strong id="est-gem-fortune">--</strong></div>
+              <div><span>Mining Speed</span><strong id="est-speed">--</strong></div>
+              <div><span>Pristine</span><strong id="est-pristine">--</strong></div>
+              <div><span>Mining Spread</span><strong id="est-spread">--</strong></div>
+              <div><span>Setup Score</span><strong id="setup-score">--</strong></div>
+            </div>
+            <div class="profit-card">
+              <span>Estimated coins/hour</span>
+              <strong id="coins-hour">--</strong>
+              <p id="estimate-note">Estimates will appear after a player lookup or sample load.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel" id="collections">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Directly From API</p>
+                <h2>Mining Collections</h2>
               </div>
               <strong id="collection-total">--</strong>
             </div>
             <div class="collection-list" id="collection-list"></div>
           </article>
+
+          <article class="panel" id="bazaar">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Hypixel Bazaar</p>
+                <h2>Mining Prices</h2>
+              </div>
+              <span class="source-pill">Live API</span>
+            </div>
+            <div class="price-list" id="bazaar-list"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid" id="tools">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Manual Tool</p>
+                <h2>Mining Calculator</h2>
+              </div>
+            </div>
+            <form class="tool-form" id="calculator-form">
+              <label><span>Mining Fortune</span><input id="calc-fortune" type="number" min="0" value="800" /></label>
+              <label><span>Gemstone Fortune</span><input id="calc-gem-fortune" type="number" min="0" value="400" /></label>
+              <label><span>Mining Speed</span><input id="calc-speed" type="number" min="0" value="6000" /></label>
+              <label><span>Pristine</span><input id="calc-pristine" type="number" min="0" step="0.1" value="10" /></label>
+              <label><span>Blocks per minute</span><input id="calc-blocks" type="number" min="0" value="900" /></label>
+              <label><span>Gem sell price</span><input id="calc-price" type="number" min="0" value="250000" /></label>
+            </form>
+            <div class="profit-card compact">
+              <span>Manual estimate</span>
+              <strong id="manual-output">--</strong>
+              <p>Useful when API gear data is disabled or you want to test upgrades.</p>
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Session Tool</p>
+                <h2>Session Tracker</h2>
+              </div>
+            </div>
+            <div class="session-grid">
+              <label><span>Coins/hour</span><input id="session-rate" type="number" min="0" value="0" /></label>
+              <div><span>Elapsed</span><strong id="session-elapsed">00:00:00</strong></div>
+              <div><span>Projected coins</span><strong id="session-coins">--</strong></div>
+            </div>
+            <div class="button-row">
+              <button class="primary-button" id="session-start" type="button">Start</button>
+              <button class="ghost-button" id="session-pause" type="button">Pause</button>
+              <button class="ghost-button" id="session-reset" type="button">Reset</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel notes-panel" id="notes">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Accuracy</p>
+              <h2>What This Release Assumes</h2>
+            </div>
+          </div>
+          <ul class="warning-list" id="notes-list">
+            <li>API values are direct Hypixel data. Estimated values are first-pass calculations and may miss private inventory data, perk math, buffs, mayor bonuses, and exact item attributes.</li>
+          </ul>
         </section>
       </main>
     </div>

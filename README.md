@@ -1,27 +1,36 @@
 # MinePulse
 
-A dependency-free website starter for Hypixel SkyBlock mining stats.
+A Hypixel SkyBlock mining dashboard for player lookup, setup analysis, Bazaar prices, manual calculations, and session tracking.
 
 ## What is included
 
-- Static HTML/CSS/JavaScript app
-- Mojang username to UUID lookup
-- Hypixel SkyBlock profiles lookup using `/v2/skyblock/profiles`
-- Mining skill, HOTM, powder, commissions, and mining collection cards
-- Sample profile mode for design/testing without an API key
+- Player search through a private server API route
+- Selected SkyBlock profile detection
+- API values for Mining XP, HOTM, powders, commissions, nucleus runs, and mining collections
+- Bazaar price display for common mining products
+- First-pass setup detection from decoded inventory NBT when inventory API data is available
+- Estimated Mining Fortune, Gemstone Fortune, Mining Speed, Pristine, Mining Spread, setup score, and coins/hour
+- Manual mining calculator and session tracker
 
 ## Run locally
 
-Open `index.html` in a browser.
+This project now has server API routes, so direct `index.html` viewing only works for the sample mode.
 
-If you install Node later, you can serve it from this folder with any static server, for example:
+Install Node, then run a Vercel-compatible dev server:
 
 ```bash
-npx serve .
+npm install
+npx vercel dev
 ```
+
+Use the **Dev** button in the top bar to open the lookup trace. It shows request timing, selected profile, decoded item count, server notes, and the raw response preview. The **Test MonkePants / Orange** button fills the normal test account and profile.
 
 ## Publishing notes
 
-This app is static, so it can be published to GitHub Pages, Netlify, Cloudflare Pages, or Vercel.
+Deploy on a host that supports serverless API routes, such as Vercel.
 
-Before publishing publicly, consider moving Hypixel API calls behind a serverless function so users do not paste private API keys into a public client app. Hypixel's official API docs are at <https://api.hypixel.net/>.
+The browser calls `api/mining-helper.js`, which reads `HYPIXEL_API_KEY` from server environment variables. Keep the real key in `.env.local` for local development and add the same variable in your hosting provider's dashboard before deploying.
+
+Inventory and gear detection uses `prismarine-nbt` to decode Hypixel item data. If a player has inventory API disabled, MinePulse still shows profile stats but setup estimates will be less complete.
+
+Hypixel's official API docs are at <https://api.hypixel.net/>.
