@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A Hypixel SkyBlock mining dashboard for profiles, powder, HOTM, commissions, and mining skill progress."
+    />
+    <title>MinePulse | Hypixel Mining Stats</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <div class="app-frame">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#" aria-label="MinePulse home">
+          <span class="brand-mark">M</span>
+          <span>MinePulse</span>
+        </a>
+
+        <nav class="nav-group" aria-label="Main">
+          <p>Main</p>
+          <a class="nav-link active" href="#"><span>&#8962;</span>Overview</a>
+          <a class="nav-link" href="#"><span>&#10022;</span>Profiles</a>
+          <a class="nav-link" href="#"><span>&#11041;</span>Powder</a>
+          <a class="nav-link" href="#"><span>&#9672;</span>Collections</a>
+          <a class="nav-link" href="#"><span>&#9776;</span>Leaderboards</a>
+        </nav>
+
+        <nav class="nav-group" aria-label="Resources">
+          <p>Resources</p>
+          <a class="nav-link" href="#"><span>?</span>Guides</a>
+          <a class="nav-link" href="#"><span>&#8599;</span>Bazaar</a>
+          <a class="nav-link" href="#"><span>i</span>API Info</a>
+        </nav>
+
+        <div class="sidebar-footer" aria-live="polite">
+          <span class="status-dot"></span>
+          <span id="connection-status">Ready for lookup</span>
+        </div>
+      </aside>
+
+      <main class="app-shell">
+        <header class="topbar">
+          <button class="icon-button" id="menu-button" type="button" aria-label="Toggle sidebar" title="Toggle sidebar">&#9776;</button>
+          <div class="topbar-title">
+            <span>Mining Stats</span>
+            <strong>Hypixel SkyBlock</strong>
+          </div>
+          <button class="icon-button" id="sample-button" type="button" aria-label="Use sample profile" title="Use sample profile">&#9680;</button>
+        </header>
+
+        <section class="hero-search" aria-labelledby="app-title">
+          <p class="eyebrow">Hypixel SkyBlock Mining</p>
+          <h1 id="app-title">MinePulse</h1>
+          <p class="lede">
+            Search any SkyBlock player and review mining skill, Heart of the Mountain, powder, commissions, and mining collections.
+          </p>
+
+          <form id="lookup-form" class="lookup-form">
+            <label class="username-field">
+              <span>Minecraft username</span>
+              <input id="username" name="username" autocomplete="off" placeholder="Search for player..." />
+            </label>
+            <label>
+              <span>Hypixel API key</span>
+              <input id="api-key" name="api-key" type="password" autocomplete="off" placeholder="API key" />
+            </label>
+            <button class="primary-button" type="submit">Load</button>
+          </form>
+          <p class="helper-text">
+            Your API key stays in this browser session. Add a serverless proxy before a serious public launch.
+          </p>
+        </section>
+
+        <section class="feature-strip" aria-label="Featured tools">
+          <article class="feature-card">
+            <span>&#9670;</span>
+            <div>
+              <strong>Powder Snapshot</strong>
+              <p>Compare available and spent Mithril or Gemstone powder.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <span>&#8961;</span>
+            <div>
+              <strong>Commission Progress</strong>
+              <p>See Dwarven Mines and Crystal Hollows activity together.</p>
+            </div>
+          </article>
+        </section>
+
+        <section class="profile-toolbar" aria-label="Profile controls">
+          <div>
+            <p class="section-label">Active Profile</p>
+            <h2 id="profile-name">No profile loaded</h2>
+          </div>
+          <label class="select-label">
+            <span>Profile</span>
+            <select id="profile-select" disabled>
+              <option>Load a player first</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="stats-grid" aria-label="Mining stats">
+          <article class="metric-card">
+            <span class="metric-label">Mining Level</span>
+            <strong id="mining-level">--</strong>
+            <p id="mining-xp">-- XP</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">HOTM Level</span>
+            <strong id="hotm-level">--</strong>
+            <p id="hotm-xp">-- XP</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Mithril Powder</span>
+            <strong id="mithril-powder">--</strong>
+            <p id="mithril-spent">-- spent</p>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Gemstone Powder</span>
+            <strong id="gemstone-powder">--</strong>
+            <p id="gemstone-spent">-- spent</p>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Commissions</p>
+                <h2>Progress</h2>
+              </div>
+              <strong id="commissions-total">--</strong>
+            </div>
+            <div class="bar-list" id="commission-bars"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="section-label">Collections</p>
+                <h2>Mining Resources</h2>
+              </div>
+              <strong id="collection-total">--</strong>
+            </div>
+            <div class="collection-list" id="collection-list"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" role="img" aria-label="Stylized crystal mining cavern">
+  <defs>
+    <linearGradient id="sky" x1="0" x2="1">
+      <stop offset="0" stop-color="#1d261f"/>
+      <stop offset="0.55" stop-color="#223129"/>
+      <stop offset="1" stop-color="#142024"/>
+    </linearGradient>
+    <linearGradient id="crystal" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#80f0e8"/>
+      <stop offset="1" stop-color="#37818e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#f4c35d"/>
+      <stop offset="1" stop-color="#b67827"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="520" fill="url(#sky)"/>
+  <path d="M0 120 130 65l95 84 126-92 170 82 95-103 165 88 114-77 165 98 120-74 220 106v343H0Z" fill="#111711" opacity=".92"/>
+  <path d="M0 325c150-54 268-64 414-24 157 43 270 17 412-46 179-80 338-63 574 17v248H0Z" fill="#1d221c"/>
+  <path d="M0 407c211-53 379-42 526 6 176 57 310 65 482 15 137-40 258-49 392-5v97H0Z" fill="#0f130f"/>
+  <g opacity=".95">
+    <path d="m1090 175 54 132-62 82-49-100Z" fill="url(#crystal)"/>
+    <path d="m1144 307 96-54-28 111-130 25Z" fill="#52b5bc"/>
+    <path d="m1014 274 68 115-122-33Z" fill="#2f737b"/>
+    <path d="m112 292 72-155 66 124-53 136Z" fill="url(#gold)"/>
+    <path d="m184 137 118 103-105 157 53-136Z" fill="#8e5b26"/>
+    <path d="m762 211 82-123 54 135-91 121Z" fill="#6fd8d7"/>
+    <path d="m844 88 110 95-56 40Z" fill="#3b8b96"/>
+  </g>
+  <g fill="#f0b84f" opacity=".35">
+    <circle cx="505" cy="172" r="5"/>
+    <circle cx="644" cy="118" r="4"/>
+    <circle cx="1033" cy="116" r="6"/>
+    <circle cx="1235" cy="169" r="4"/>
+    <circle cx="338" cy="237" r="5"/>
+  </g>
+</svg>
