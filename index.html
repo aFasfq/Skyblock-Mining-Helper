@@ -143,6 +143,7 @@
             <button class="ghost-button small-button" id="dev-run-monke" type="button">Run MonkePants</button>
             <button class="ghost-button small-button" id="dev-run-missing" type="button">Test Missing User</button>
             <button class="ghost-button small-button" id="dev-load-sample" type="button">Load Sample</button>
+            <button class="ghost-button small-button" id="dev-env-check" type="button">Check Env</button>
             <button class="ghost-button small-button" id="dev-ping-backend" type="button">Ping Backend</button>
             <button class="ghost-button small-button" id="dev-copy-raw" type="button">Copy Raw</button>
             <button class="ghost-button small-button" id="dev-copy-log" type="button">Copy Log</button>
@@ -279,17 +280,35 @@
               </div>
             </div>
             <form class="tool-form" id="calculator-form">
+              <label>
+                <span>Mining method</span>
+                <select id="calc-method">
+                  <option value="jade">Jade gemstones</option>
+                  <option value="ruby">Ruby gemstones</option>
+                  <option value="sapphire">Sapphire gemstones</option>
+                  <option value="amber">Amber gemstones</option>
+                  <option value="topaz">Topaz gemstones</option>
+                  <option value="jasper">Jasper gemstones</option>
+                  <option value="hardstone">Hard Stone</option>
+                  <option value="mithril">Mithril</option>
+                  <option value="glacite">Glacite</option>
+                  <option value="tungsten">Tungsten</option>
+                  <option value="umber">Umber</option>
+                </select>
+              </label>
+              <label><span>Route uptime %</span><input id="calc-uptime" type="number" min="1" max="100" value="82" /></label>
               <label><span>Mining Fortune</span><input id="calc-fortune" type="number" min="0" value="800" /></label>
               <label><span>Gemstone Fortune</span><input id="calc-gem-fortune" type="number" min="0" value="400" /></label>
               <label><span>Mining Speed</span><input id="calc-speed" type="number" min="0" value="6000" /></label>
               <label><span>Pristine</span><input id="calc-pristine" type="number" min="0" step="0.1" value="10" /></label>
-              <label><span>Blocks per minute</span><input id="calc-blocks" type="number" min="0" value="900" /></label>
-              <label><span>Gem sell price</span><input id="calc-price" type="number" min="0" value="250000" /></label>
+              <label><span>Spread</span><input id="calc-spread" type="number" min="0" value="0" /></label>
+              <label><span>Route cap blocks/min</span><input id="calc-blocks" type="number" min="0" value="250" /></label>
+              <label><span>Fallback sell price</span><input id="calc-price" type="number" min="0" value="250000" /></label>
             </form>
             <div class="profit-card compact">
               <span>Manual estimate</span>
               <strong id="manual-output">--</strong>
-              <p>Useful when API gear data is disabled or you want to test upgrades.</p>
+              <p id="manual-note">Uses method-specific drop math, Bazaar prices when available, and your route cap.</p>
             </div>
           </article>
 

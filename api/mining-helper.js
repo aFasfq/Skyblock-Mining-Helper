@@ -32,15 +32,30 @@ const COLLECTION_KEYS = [
 ];
 
 const BAZAAR_PRODUCTS = [
+  ["ROUGH_RUBY_GEM", "Rough Ruby"],
+  ["FLAWED_RUBY_GEM", "Flawed Ruby"],
   ["ENCHANTED_HARD_STONE", "Enchanted Hard Stone"],
   ["ENCHANTED_MITHRIL", "Enchanted Mithril"],
   ["ENCHANTED_GOLD", "Enchanted Gold"],
+  ["ROUGH_JADE_GEM", "Rough Jade"],
+  ["FLAWED_JADE_GEM", "Flawed Jade"],
   ["FLAWLESS_RUBY_GEM", "Flawless Ruby"],
   ["FLAWLESS_JADE_GEM", "Flawless Jade"],
+  ["ROUGH_AMBER_GEM", "Rough Amber"],
+  ["FLAWED_AMBER_GEM", "Flawed Amber"],
   ["FLAWLESS_AMBER_GEM", "Flawless Amber"],
+  ["ROUGH_SAPPHIRE_GEM", "Rough Sapphire"],
+  ["FLAWED_SAPPHIRE_GEM", "Flawed Sapphire"],
   ["FLAWLESS_SAPPHIRE_GEM", "Flawless Sapphire"],
+  ["ROUGH_AMETHYST_GEM", "Rough Amethyst"],
+  ["FLAWED_AMETHYST_GEM", "Flawed Amethyst"],
   ["FLAWLESS_AMETHYST_GEM", "Flawless Amethyst"],
+  ["ROUGH_TOPAZ_GEM", "Rough Topaz"],
+  ["FLAWED_TOPAZ_GEM", "Flawed Topaz"],
   ["FLAWLESS_TOPAZ_GEM", "Flawless Topaz"],
+  ["ROUGH_JASPER_GEM", "Rough Jasper"],
+  ["FLAWED_JASPER_GEM", "Flawed Jasper"],
+  ["FLAWLESS_JASPER_GEM", "Flawless Jasper"],
   ["PERFECT_RUBY_GEM", "Perfect Ruby"],
   ["PERFECT_JADE_GEM", "Perfect Jade"],
   ["PERFECT_AMBER_GEM", "Perfect Amber"],
@@ -49,6 +64,20 @@ const BAZAAR_PRODUCTS = [
   ["ENCHANTED_TUNGSTEN", "Enchanted Tungsten"],
   ["ENCHANTED_UMBER", "Enchanted Umber"],
 ];
+
+const PROFIT_METHODS = {
+  jade: { type: "gemstone", roughId: "ROUGH_JADE_GEM", flawedId: "FLAWED_JADE_GEM", flawlessId: "FLAWLESS_JADE_GEM", strength: 3000, baseDrops: 4, routeCap: 250, uptime: 0.82 },
+  ruby: { type: "gemstone", roughId: "ROUGH_RUBY_GEM", flawedId: "FLAWED_RUBY_GEM", flawlessId: "FLAWLESS_RUBY_GEM", strength: 2300, baseDrops: 4, routeCap: 280, uptime: 0.84 },
+  sapphire: { type: "gemstone", roughId: "ROUGH_SAPPHIRE_GEM", flawedId: "FLAWED_SAPPHIRE_GEM", flawlessId: "FLAWLESS_SAPPHIRE_GEM", strength: 3000, baseDrops: 4, routeCap: 240, uptime: 0.78 },
+  amber: { type: "gemstone", roughId: "ROUGH_AMBER_GEM", flawedId: "FLAWED_AMBER_GEM", flawlessId: "FLAWLESS_AMBER_GEM", strength: 3000, baseDrops: 4, routeCap: 240, uptime: 0.78 },
+  topaz: { type: "gemstone", roughId: "ROUGH_TOPAZ_GEM", flawedId: "FLAWED_TOPAZ_GEM", flawlessId: "FLAWLESS_TOPAZ_GEM", strength: 3800, baseDrops: 4, routeCap: 210, uptime: 0.72 },
+  jasper: { type: "gemstone", roughId: "ROUGH_JASPER_GEM", flawedId: "FLAWED_JASPER_GEM", flawlessId: "FLAWLESS_JASPER_GEM", strength: 4800, baseDrops: 4, routeCap: 190, uptime: 0.7 },
+  hardstone: { type: "resource", productId: "ENCHANTED_HARD_STONE", strength: 50, baseDrops: 1, unitsPerProduct: 576, routeCap: 900, uptime: 0.9 },
+  mithril: { type: "resource", productId: "ENCHANTED_MITHRIL", strength: 800, baseDrops: 2, unitsPerProduct: 160, routeCap: 420, uptime: 0.82 },
+  glacite: { type: "resource", productId: "ENCHANTED_GLACITE", strength: 6000, baseDrops: 1, unitsPerProduct: 160, routeCap: 150, uptime: 0.72 },
+  tungsten: { type: "resource", productId: "ENCHANTED_TUNGSTEN", strength: 5600, baseDrops: 2, unitsPerProduct: 160, routeCap: 160, uptime: 0.72 },
+  umber: { type: "resource", productId: "ENCHANTED_UMBER", strength: 5600, baseDrops: 2, unitsPerProduct: 160, routeCap: 160, uptime: 0.72 },
+};
 
 const MINING_XP_TABLE = [
   50, 125, 200, 300, 500, 750, 1000, 1500, 2000, 3500, 5000, 7500, 10000, 15000, 20000,
@@ -263,20 +292,24 @@ function getMember(profile, uuid) {
 }
 
 function parseApiStats(member) {
-  const miningXp = getNumber(member, [
+  const miningXp = getOptionalNumber(member, [
     ["player_data", "experience", "SKILL_MINING"],
     ["experience_skill_mining"],
+  ]) ?? 0;
+  const hotmXp = getOptionalNumber(member, [
+    ["mining_core", "experience"],
+    ["mining_core", "hotm_exp"],
+    ["mining_core", "hotm_xp"],
   ]);
-  const hotmXp = getNumber(member, [["mining_core", "experience"]]);
-  const mithrilCurrent = getNumber(member, [["mining_core", "powder_mithril"]]);
-  const mithrilTotal = getNumber(member, [["mining_core", "powder_mithril_total"]]);
-  const gemstoneCurrent = getNumber(member, [["mining_core", "powder_gemstone"]]);
-  const gemstoneTotal = getNumber(member, [["mining_core", "powder_gemstone_total"]]);
-  const glaciteCurrent = getNumber(member, [
+  const mithrilCurrent = getOptionalNumber(member, [["mining_core", "powder_mithril"]]);
+  const mithrilTotal = getOptionalNumber(member, [["mining_core", "powder_mithril_total"]]);
+  const gemstoneCurrent = getOptionalNumber(member, [["mining_core", "powder_gemstone"]]);
+  const gemstoneTotal = getOptionalNumber(member, [["mining_core", "powder_gemstone_total"]]);
+  const glaciteCurrent = getOptionalNumber(member, [
     ["mining_core", "powder_glacite"],
     ["mining_core", "powder_glacite_available"],
   ]);
-  const glaciteTotal = getNumber(member, [
+  const glaciteTotal = getOptionalNumber(member, [
     ["mining_core", "powder_glacite_total"],
     ["mining_core", "powder_glacite_earned"],
   ]);
@@ -286,7 +319,7 @@ function parseApiStats(member) {
     miningXp,
     miningLevel: levelFromTable(miningXp, MINING_XP_TABLE, 60),
     hotmXp,
-    hotmLevel: levelFromTable(hotmXp, HOTM_XP_TABLE, 10),
+    hotmLevel: hotmXp === null ? null : levelFromTable(hotmXp, HOTM_XP_TABLE, 10),
     powders: {
       mithril: powderSummary(mithrilCurrent, mithrilTotal),
       gemstone: powderSummary(gemstoneCurrent, gemstoneTotal),
@@ -297,7 +330,7 @@ function parseApiStats(member) {
       ["mining_core", "crystal_nucleus", "times_completed"],
       ["mining_core", "crystal_nucleus", "runs"],
       ["crystal_nucleus", "times_completed"],
-    ]),
+    ], null),
     collections: COLLECTION_KEYS.map(([key, label]) => ({
       key,
       label,
@@ -308,24 +341,28 @@ function parseApiStats(member) {
 
 function getCommissions(member) {
   const completions = member.commissions?.completions || {};
-  const total =
-    getNumber(member, [["commissions", "total"]]) ||
+  const explicitTotal = getOptionalNumber(member, [["commissions", "total"]]);
+  const completionTotal =
     Object.values(completions).reduce((sum, value) => sum + Number(value || 0), 0);
+  const total = explicitTotal ?? completionTotal;
 
   return {
     total,
     dwarvenMines: Number(completions.dwarven_mines || 0),
     crystalHollows: Number(completions.crystal_hollows || 0),
     glaciteTunnels: Number(completions.glacite_tunnels || completions.mineshaft || 0),
+    available: explicitTotal !== null || Object.keys(completions).length > 0,
   };
 }
 
 function powderSummary(current, total) {
+  const safeCurrent = current ?? 0;
+  const safeTotal = total ?? safeCurrent;
   return {
-    current,
-    total,
-    spent: Math.max(total - current, 0),
-    available: current > 0 || total > 0,
+    current: safeCurrent,
+    total: safeTotal,
+    spent: Math.max(safeTotal - safeCurrent, 0),
+    available: current !== null || total !== null,
   };
 }
 
@@ -436,14 +473,16 @@ function estimateStats(apiStats, setup, bazaar) {
   const miningLevel = apiStats.miningLevel || 0;
   const hotmLevel = apiStats.hotmLevel || 0;
   const powderTotal =
-    apiStats.powders.mithril.total + apiStats.powders.gemstone.total + apiStats.powders.glacite.total;
+    (apiStats.powders.mithril?.total || 0) +
+    (apiStats.powders.gemstone?.total || 0) +
+    (apiStats.powders.glacite?.total || 0);
   const toolName = setup.tool?.name || "";
   const armorNames = setup.armor.map((item) => item.name).join(" ");
   const petName = setup.pet?.name || "";
   const perfectGemCount = setup.gemstones.perfect || 0;
 
   let miningFortune = 40 + miningLevel * 4 + hotmLevel * 16 + Math.floor(powderTotal / 25000);
-  let gemstoneFortune = 20 + Math.floor(apiStats.powders.gemstone.total / 35000);
+  let gemstoneFortune = 20 + Math.floor((apiStats.powders.gemstone?.total || 0) / 35000);
   let miningSpeed = 600 + miningLevel * 18 + hotmLevel * 95 + Math.floor(powderTotal / 8000);
   let pristine = 0;
   let miningSpread = hotmLevel >= 8 ? 120 : hotmLevel >= 6 ? 60 : 0;
@@ -501,18 +540,55 @@ function estimateStats(apiStats, setup, bazaar) {
     miningSpread,
     setupScore: score,
     missing: setup.warnings,
-    coinsPerHour: estimateCoinsPerHour({ gemstoneFortune, miningSpeed, pristine }, bazaar),
-    disclaimer: "Estimated values are intentionally conservative and do not include every perk, accessory, mayor, event, or temporary buff.",
+    coinsPerHour: estimateCoinsPerHour({ miningFortune, gemstoneFortune, miningSpeed, pristine, gemstoneSpread: miningSpread }, bazaar, "jade"),
+    confidence: setup.decodedItemCount > 40 ? "medium" : "low",
+    disclaimer: "Estimated values are conservative first-pass math. They do not include every perk, accessory, mayor, event, temporary buff, or exact item attribute.",
   };
 }
 
-function estimateCoinsPerHour(stats, bazaar) {
-  const jade = bazaar.products.find((product) => product.id === "FLAWLESS_JADE_GEM")?.sellPrice || 0;
-  const hardStone = bazaar.products.find((product) => product.id === "ENCHANTED_HARD_STONE")?.sellPrice || 0;
-  const base = (stats.gemstoneFortune / 100 + 1) * (stats.miningSpeed / 1200) * (1 + stats.pristine / 20);
-  const gemstoneCoins = jade ? base * jade * 7 : base * 250000;
-  const hardStoneCoins = hardStone ? (stats.miningSpeed / 1800) * hardStone * 120 : 0;
-  return Math.round(Math.max(gemstoneCoins + hardStoneCoins, 0));
+function estimateCoinsPerHour(stats, bazaar, methodKey = "jade") {
+  const method = PROFIT_METHODS[methodKey] || PROFIT_METHODS.jade;
+  const blocksPerMinute = estimateBlocksPerMinute(stats.miningSpeed, method.strength, method.routeCap) * method.uptime;
+
+  if (method.type === "gemstone") {
+    const roughPrice = productSellPrice(bazaar, method.roughId) || productSellPrice(bazaar, method.flawedId) / 80 || productSellPrice(bazaar, method.flawlessId) / 6400;
+    const flawedPrice = productSellPrice(bazaar, method.flawedId) || productSellPrice(bazaar, method.flawlessId) / 80 || roughPrice * 80;
+    const fortuneMultiplier = 1 + ((stats.miningFortune || 0) + (stats.gemstoneFortune || 0)) / 100;
+    const spreadMultiplier = 1 + (stats.gemstoneSpread || 0) / 100;
+    const pristineChance = clamp((stats.pristine || 0) / 100, 0, 1);
+    const coinsPerBlock =
+      method.baseDrops *
+      fortuneMultiplier *
+      spreadMultiplier *
+      ((1 - pristineChance) * roughPrice + pristineChance * flawedPrice);
+    return Math.round(blocksPerMinute * 60 * coinsPerBlock);
+  }
+
+  const productPrice = productSellPrice(bazaar, method.productId);
+  const fortuneMultiplier = 1 + (stats.miningFortune || 0) / 100;
+  const spreadMultiplier = 1 + (stats.miningSpread || 0) / 100;
+  const coinsPerBlock = method.baseDrops * fortuneMultiplier * spreadMultiplier * (productPrice / method.unitsPerProduct);
+  return Math.round(blocksPerMinute * 60 * coinsPerBlock);
+}
+
+function productSellPrice(bazaar, productId) {
+  return bazaar.products.find((product) => product.id === productId)?.sellPrice || 0;
+}
+
+function estimateBlocksPerMinute(miningSpeed, blockStrength, routeCap) {
+  const ticks = breakTicks(miningSpeed, blockStrength);
+  const theoretical = ticks <= 0 ? 1200 : 1200 / ticks;
+  return Math.max(0, Math.min(theoretical, routeCap));
+}
+
+function breakTicks(miningSpeed, blockStrength) {
+  const speed = Math.max(Number(miningSpeed || 0), 1);
+  const strength = Math.max(Number(blockStrength || 1), 1);
+  const preRoundedTicks = (30 * strength) / speed;
+  const roundedTicks = Math.round(preRoundedTicks);
+  if (roundedTicks === 0) return 0;
+  if (roundedTicks >= 1 && roundedTicks < 4) return 4;
+  return roundedTicks;
 }
 
 function parseBazaar(products) {
@@ -535,11 +611,11 @@ function buildWarnings({ tool, armor, equipment, pet, allGemstones }) {
   const armorText = armor.map((item) => item.name).join(" ");
   const perfectTopaz = allGemstones.some((gem) => gem.quality === "PERFECT" && gem.type === "TOPAZ");
 
-  if (!tool) warnings.push("No mining drill, gauntlet, or pickaxe detected from exposed inventory API.");
-  if (!/Divan/i.test(armorText)) warnings.push("Divan armor was not detected; this is a major late-game mining upgrade.");
-  if (!pet || !/Scatha|Bal/i.test(pet.type || pet.name || "")) warnings.push("Scatha or Bal pet was not detected.");
-  if (!perfectTopaz) warnings.push("Perfect Topaz gemstones were not detected, so Pristine may be missing.");
-  if (equipment.length < 4) warnings.push("Full mining equipment was not detected or API inventory data is incomplete.");
+  if (!tool) warnings.push("No mining drill, gauntlet, or pickaxe was detected from exposed inventory API data.");
+  if (!/Divan/i.test(armorText)) warnings.push("Upgrade path: Divan armor was not detected, so late-game fortune and pristine may be lower.");
+  if (!pet || !/Scatha|Bal/i.test(pet.type || pet.name || "")) warnings.push("Upgrade path: Scatha or Bal pet was not detected for mining-specific bonuses.");
+  if (!perfectTopaz) warnings.push("Upgrade path: Perfect Topaz gemstones were not detected, so pristine may be lower.");
+  if (equipment.length < 4) warnings.push("Data check: full mining equipment was not detected, or equipment API data is incomplete.");
 
   return warnings;
 }
@@ -689,13 +765,17 @@ function detectReforge(name) {
   return name.split(" ")[0] || "";
 }
 
-function getNumber(source, paths) {
+function getNumber(source, paths, fallback = 0) {
+  return getOptionalNumber(source, paths, fallback) ?? fallback;
+}
+
+function getOptionalNumber(source, paths, fallback = null) {
   for (const path of paths) {
     let current = source;
     for (const key of path) current = current?.[key];
     if (Number.isFinite(Number(current))) return Number(current);
   }
-  return 0;
+  return fallback;
 }
 
 function levelFromTable(xp, table, cap) {

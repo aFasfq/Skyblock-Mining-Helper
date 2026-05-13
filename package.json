@@ -4,11 +4,13 @@
   "private": true,
   "description": "A Hypixel SkyBlock MinePulse dashboard.",
   "scripts": {
-    "start": "npx serve .",
-    "dev": "npx serve ."
+    "start": "node scripts/dev-server.js",
+    "dev": "node scripts/dev-server.js",
+    "vercel-dev": "vercel dev"
   },
   "dependencies": {
-    "prismarine-nbt": "^2.7.0"
+    "prismarine-nbt": "^2.7.0",
+    "vercel": "^48.6.0"
   },
   "keywords": [
     "hypixel",

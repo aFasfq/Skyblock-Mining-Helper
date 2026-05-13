@@ -20,7 +20,7 @@ Install Node, then run a Vercel-compatible dev server:
 
 ```bash
 npm install
-npx vercel dev
+npm run dev
 ```
 
 Use the **Dev** button in the top bar to open the lookup trace. It shows request timing, selected profile, decoded item count, server notes, and the raw response preview. The **Test MonkePants / Orange** button fills the normal test account and profile.
